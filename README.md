@@ -173,6 +173,7 @@ https://drive.google.com/drive/folders/1vgA0f8f0bYEU_cqbdvunBZYgfk0wdNyZ?usp=dri
 - Repositorio: https://github.com/Fabi-Hodi/sonidovivo-backend
 - API REST en Spring Boot, desplegada en EC2, con PostgreSQL en Amazon RDS.
 - Swagger: http://52.73.234.170:8080/swagger-ui.html
+- Swagger: http://54.221.79.211:8080/swagger-ui.html --Nueva
 
 ## Conexión con la API
 Crear un archivo `.env.local` en la raíz del proyecto (no se sube a GitHub), con la IP del backend:
