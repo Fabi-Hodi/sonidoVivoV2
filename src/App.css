@@ -487,3 +487,58 @@ h1{
 .titulo-seccion {
     color: #edb040;
 }
+
+
+
+
+.panel-oscuro {
+    background-color: #212529;
+    border: 0.0625rem solid #6c757d;
+    color: #F5EDE0;
+}
+
+.panel-oscuro h2 {
+    color: #edb040;
+}
+
+.panel-oscuro label {
+    color: #F5EDE0;
+}
+
+.panel-oscuro .text-muted {
+    color: #c9b8a6 !important;
+}
+
+.panel-oscuro .btn-primary {
+    background-color: #edb040;
+    border-color: #edb040;
+    color: #000000;
+}
+
+.panel-oscuro thead th {
+    background-color: #2B1D14;
+    color: #edb040;
+}
+
+.panel-dato {
+    background-color: #2B1D14;
+    border: 0.0625rem solid #edb040;
+}
+
+.panel-dato .fs-3 {
+    color: #edb040;
+}
+
+.panel-tabs .nav-link {
+    color: #F5EDE0;
+}
+
+.panel-tabs .nav-link:hover {
+    color: #edb040;
+}
+
+.panel-tabs .nav-link.active {
+    background-color: #edb040;
+    border-color: #edb040;
+    color: #000000;
+}

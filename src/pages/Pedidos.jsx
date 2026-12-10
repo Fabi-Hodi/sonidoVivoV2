@@ -10,12 +10,12 @@ import EstadoPedido from '../components/molecules/EstadoPedido';
 import {
     listarPedidos,
     obtenerPedido,
+    obtenerHistorialPedido,
     cambiarEstadoPedido,
     cancelarPedido,
 } from '../services/api';
 import { obtenerUsuario } from '../services/sesion';
 
-// estados a los que puede pasar un pedido (la misma regla la valida el backend)
 const SIGUIENTES = {
     PENDIENTE: ['PAGADO', 'CANCELADO'],
     PAGADO: ['ENVIADO', 'CANCELADO'],
@@ -37,6 +37,7 @@ function Pedidos() {
     const [cargando, setCargando] = useState(true);
     const [mensaje, setMensaje] = useState({ texto: '', tipo: 'exito' });
     const [detalle, setDetalle] = useState(null);
+    const [historial, setHistorial] = useState([]);
 
     useEffect(() => {
         listarPedidos()
@@ -50,10 +51,12 @@ function Pedidos() {
         setPedidos(pedidos.map((p) => (p.id === pedido.id ? pedido : p)));
     };
 
-    // GET /pedidos/{id}
+    // GET /pedidos/{id} y GET /pedidos/{id}/historial
     const verDetalle = async (id) => {
         try {
-            setDetalle(await obtenerPedido(id));
+            const [pedido, lineaTiempo] = await Promise.all([obtenerPedido(id), obtenerHistorialPedido(id)]);
+            setDetalle(pedido);
+            setHistorial(lineaTiempo);
         } catch (error) {
             setMensaje({ texto: error.message, tipo: 'error' });
         }
@@ -119,7 +122,10 @@ function Pedidos() {
                                     {esPersonal && <td>{p.usuarioNombre}</td>}
                                     <td>{p.tipoEntrega === 'DOMICILIO' ? 'Domicilio' : 'Retiro'}</td>
                                     <td>${p.total}</td>
-                                    <td><EstadoPedido estado={p.estado} /></td>
+                                    <td>
+                                        <EstadoPedido estado={p.estado} />
+                                        <div className="small">{p.etapa}</div>
+                                    </td>
                                     <td className="d-flex gap-2 flex-wrap">
                                         <Button size="sm" variant="primary" onClick={() => verDetalle(p.id)}>
                                             Ver detalle
@@ -161,7 +167,12 @@ function Pedidos() {
                         <Modal.Body>
                             <p><strong>Cliente:</strong> {detalle.usuarioNombre}</p>
                             <p><strong>Fecha:</strong> {formatearFecha(detalle.fecha)}</p>
-                            <p><strong>Estado:</strong> <EstadoPedido estado={detalle.estado} /></p>
+                            <p>
+                                <strong>Estado:</strong> <EstadoPedido estado={detalle.estado} /> {detalle.etapa}
+                            </p>
+                            {detalle.codigoSeguimiento && (
+                                <p><strong>Código de seguimiento:</strong> {detalle.codigoSeguimiento}</p>
+                            )}
                             <p>
                                 <strong>Entrega:</strong>{' '}
                                 {detalle.tipoEntrega === 'DOMICILIO'
@@ -192,10 +203,20 @@ function Pedidos() {
 
                             <p className="fs-5 text-end"><strong>Total:</strong> ${detalle.total}</p>
                             {detalle.pago && (
-                                <p className="text-muted mb-0">
+                                <p className="text-muted">
                                     Pago con tarjeta {detalle.pago.tarjeta} · {detalle.pago.estado}
                                 </p>
                             )}
+
+                            <h3 className="fs-5">Seguimiento del pedido</h3>
+                            <ul className="list-group">
+                                {historial.map((h, i) => (
+                                    <li key={i} className="list-group-item d-flex justify-content-between flex-wrap">
+                                        <span><EstadoPedido estado={h.estado} /> por {h.cambiadoPor}</span>
+                                        <small className="text-muted">{formatearFecha(h.fecha)}</small>
+                                    </li>
+                                ))}
+                            </ul>
                         </Modal.Body>
                     </>
                 )}

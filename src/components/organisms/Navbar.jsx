@@ -36,6 +36,8 @@ function NavBar() {
                     />
                     Sonido Vivo
                 </Navbar.Brand>
+
+                <Navbar.Toggle aria-controls="menu-navegacion" aria-label="Abrir el menú" />
                 
                 <Navbar.Collapse id="menu-navegacion">
                     
@@ -47,8 +49,17 @@ function NavBar() {
                                 {usuario.rol === "Cliente" ? "Mis pedidos" : "Pedidos"}
                             </Nav.Link>
                         )}
+                        
                         {usuario?.rol === "Administrador" && (
                             <Nav.Link as={Link} to="/admin/usuarios">Usuarios</Nav.Link>
+                        )}
+                        {(usuario?.rol === "Administrador" || usuario?.rol === "Vendedor") && (
+                            <Nav.Link as={Link} to="/panel">
+                                {usuario.rol === "Administrador" ? "Panel" : "Inventario"}
+                            </Nav.Link>
+                        )}
+                        {usuario && (
+                            <Nav.Link as={Link} to="/perfil">Mi perfil</Nav.Link>
                         )}
                         <Nav.Link as={Link} to="/carrito" className="text-warning">🛒 ({totalCarrito})</Nav.Link>
 

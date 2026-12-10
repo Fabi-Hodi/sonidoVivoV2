@@ -114,8 +114,8 @@ export function crearPedido(pedido) {
     return api.post('/pedidos', pedido);
 }
 
-export function listarPedidos() {
-    return api.get('/pedidos');
+export function listarPedidos(usuarioId) {
+    return api.get('/pedidos', { params: usuarioId ? { usuarioId } : {} });
 }
 
 export function obtenerPedido(id) {
@@ -128,6 +128,36 @@ export function cambiarEstadoPedido(id, estado) {
 
 export function cancelarPedido(id) {
     return api.patch(`/pedidos/${id}/cancelar`);
+}
+
+export function obtenerHistorialPedido(id) {
+    return api.get(`/pedidos/${id}/historial`);
+}
+
+// ---------- stock, categorias y reportes ----------
+
+export function actualizarStock(id, stock) {
+    return api.patch(`/productos/${id}/stock`, { stock });
+}
+
+export function crearCategoria(categoria) {
+    return api.post('/categorias', categoria);
+}
+
+export function actualizarCategoria(id, categoria) {
+    return api.put(`/categorias/${id}`, categoria);
+}
+
+export function eliminarCategoria(id) {
+    return api.delete(`/categorias/${id}`);
+}
+
+export function obtenerStockCritico(umbral = 5) {
+    return api.get('/reportes/stock-critico', { params: { umbral } });
+}
+
+export function obtenerReporteVentas(desde, hasta) {
+    return api.get('/reportes/ventas', { params: { desde, hasta } });
 }
 
 export default api;

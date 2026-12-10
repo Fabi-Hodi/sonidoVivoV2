@@ -12,6 +12,8 @@ import AgregarProducto from "./pages/AgregarProducto";
 import EditarProducto from './pages/EditarProducto';
 import AdminUsuarios from './pages/AdminUsuarios';
 import Pedidos from './pages/Pedidos';
+import Perfil from './pages/Perfil';
+import AdminPanel from './pages/AdminPanel';
 
 import AccesoDenegado from "./pages/AccesoDenegado";
 import NoEncontrado from "./pages/noEncontrado";
@@ -44,6 +46,8 @@ function App() {
           <Route path="/pago" element={<RutaProtegida><Pago /></RutaProtegida>} />
           <Route path="/resultado" element={<RutaProtegida><Resultado /></RutaProtegida>} />
           <Route path="/pedidos" element={<RutaProtegida><Pedidos /></RutaProtegida>} />
+          <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} />
+          <Route path="/panel" element={<RutaProtegida roles={["Administrador", "Vendedor"]}><AdminPanel /></RutaProtegida>} />
 
           {/* rutas solo para Administrador */}
           <Route path="/agregar-producto" element={<RutaProtegida roles={["Administrador"]}><AgregarProducto /></RutaProtegida>} />
