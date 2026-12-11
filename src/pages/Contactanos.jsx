@@ -1,71 +1,52 @@
-import Container from 'react-bootstrap/Container'; 
-import Row from 'react-bootstrap/Row'; 
-import Col from 'react-bootstrap/Col'; 
 import { useState } from 'react';
-import '../App.css'; 
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import { PlantillaPublica } from '../components/templates/PlantillaPublica';
+import FormularioContacto from '../components/organisms/FormularioContacto';
+import MapaTienda from '../components/organisms/MapaTienda';
+import Mensaje from '../components/atoms/Mensaje';
+import { NEGOCIO } from '../data/negocio';
 
-import { PlantillaPublica } from "../components/templates/PlantillaPublica"; 
-import FormularioContacto from "../components/organisms/FormularioContacto"; 
-function Contactanos(){
-    const [nombre, setNombre] = useState('');
-    const [correo, setCorreo] = useState('');
-    const [telefono, setTelefono] = useState('');
-    const [motivo, setMotivo] = useState('');
-    const [mensaje, setMensaje] = useState('');
-
-
-
+function Contactanos() {
     const [enviado, setEnviado] = useState(false);
-    const manejarEnvio = (e) => {
-    e.preventDefault();
 
-    setEnviado(true);
+    const manejarEnvio = () => {
+        setEnviado(true);
+        setTimeout(() => setEnviado(false), 4000);
+    };
 
-    setNombre('');
-    setCorreo('');
-    setTelefono('');
-    setMotivo('');
-    setMensaje('');
+    return (
+        <PlantillaPublica>
+            <Container className="my-5">
+                <h1 className="titulo-seccion fs-2 mb-4">Contáctanos</h1>
 
-    setTimeout(() => {
-        setEnviado(false);
-    }, 3000); 
-}
-    return(
-        <PlantillaPublica> 
-            <Container> 
-                <Row className="justify-content-center contenedor-login"> 
-                    <Col md={8}> 
-                        <div className="login-card"> 
-                            <h1 className="text-center mb-4"> 
-                                Contáctanos
-                            </h1>
-                            <FormularioContacto onSubmit={manejarEnvio}
-                            nombre={nombre}
-                            correo={correo}
-                            telefono={telefono}
-                            motivo={motivo}
-                            mensaje={mensaje}
-
-                            onNombreChange={(e) => setNombre(e.target.value)}
-                            onCorreoChange={(e) => setCorreo(e.target.value)}
-                            onTelefonoChange={(e) => setTelefono(e.target.value)}
-                            onMotivoChange={(e) => setMotivo(e.target.value)}
-                            onMensajeChange={(e) => setMensaje(e.target.value)}
-                            /> 
-                            {enviado && (
-                                <div className="mensaje-enviado">
-                                    Formulario enviado correctamente ✅
-                                </div>
-                            )}
+                <Row className="g-4">
+                    <Col lg={6}>
+                        <div className="panel-oscuro rounded p-4">
+                            <Mensaje texto={enviado ? 'Tu consulta fue enviada correctamente. Te responderemos pronto.' : ''} tipo="exito" />
+                            <FormularioContacto onEnviar={manejarEnvio} />
                         </div>
+                    </Col>
+
+                    <Col lg={6}>
+                        <div className="panel-oscuro rounded p-4 mb-4">
+                            <h2 className="fs-5">Dónde encontrarnos</h2>
+                            <p className="mb-1"><strong>Dirección:</strong> {NEGOCIO.direccion}</p>
+                            <p className="mb-1"><strong>Correo:</strong> {NEGOCIO.correo}</p>
+                            {NEGOCIO.horario.map((linea) => (
+                                <p key={linea} className="mb-0">{linea}</p>
+                            ))}
+                        </div>
+                        <MapaTienda />
+                        <p className="small mt-2 mb-0">
+                            Haz clic en un marcador para ver la dirección y las indicaciones para llegar.
+                        </p>
                     </Col>
                 </Row>
             </Container>
         </PlantillaPublica>
-
     );
-
 }
 
-export default Contactanos; 
+export default Contactanos;

@@ -53,6 +53,14 @@ function Resultado(){
                     >
                         Ver mis pedidos
                     </Link>
+                    
+                    <Link
+                        to={`/comprobante/${pedido.numero}`}
+                        className="btn btn-primary"
+                    >
+                        Ver comprobante
+                    </Link>
+
                     <Link
                         to="/"
                         className="btn btn-warning"

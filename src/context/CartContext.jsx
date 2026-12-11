@@ -1,50 +1,60 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
-//se crea el contexto como una "nube"
 export const CartContext = createContext();
 
-//creamos el proveedor (lo que controla la nube)
-export function CartProvider(props) {
+const CLAVE_CARRITO = "carrito";
 
-    //aqui guardamos la lista de productos. empieza como un arreglo vacío []
-    const [carrito, setCarrito] = useState([]);
-
-    //esta funcion recibe un producto y lo suma a lo que ya habia en el carro
-    const agregarAlCarrito = (producto, cantidadSeleccionada) => {
-    const index = carrito.findIndex((p) => p.nombre === producto.nombre);
-
-    if (index !== -1) {
-        const nuevoCarrito = [...carrito];
-        nuevoCarrito[index].cantidad += cantidadSeleccionada;
-        setCarrito(nuevoCarrito);
-    } else {
-        setCarrito([...carrito, { ...producto, cantidad: cantidadSeleccionada }]);
+// el carrito se guarda en el navegador para que no se pierda al recargar la pagina
+function leerCarrito() {
+    try {
+        const guardado = localStorage.getItem(CLAVE_CARRITO);
+        return guardado ? JSON.parse(guardado) : [];
+    } catch {
+        return [];
     }
-};
+}
 
-    //actualiza la suma/resta sin bajar de 1
+export function CartProvider(props) {
+    const [carrito, setCarrito] = useState(leerCarrito);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        } catch {
+            // si el navegador no deja guardar, el carrito sigue funcionando en memoria
+        }
+    }, [carrito]);
+
+    const agregarAlCarrito = (producto, cantidadSeleccionada) => {
+        setCarrito((actual) => {
+            const existe = actual.some((p) => p.id === producto.id);
+            if (existe) {
+                return actual.map((p) =>
+                    p.id === producto.id ? { ...p, cantidad: p.cantidad + cantidadSeleccionada } : p
+                );
+            }
+            return [...actual, { ...producto, cantidad: cantidadSeleccionada }];
+        });
+    };
+
     const actualizarCantidad = (id, nuevaCantidad) => {
         if (nuevaCantidad < 1) return;
-        setCarrito(carrito.map(producto => 
-            producto.id === id ? { ...producto, cantidad: nuevaCantidad } : producto
-        ));
+        setCarrito((actual) =>
+            actual.map((p) => (p.id === id ? { ...p, cantidad: nuevaCantidad } : p))
+        );
     };
 
-    // borra el producto filtrando su ID
     const eliminarProducto = (id) => {
-        setCarrito(carrito.filter(producto => producto.id !== id));
+        setCarrito((actual) => actual.filter((p) => p.id !== id));
     };
 
-    // deja el carrito vacio despues de confirmar la compra
     const vaciarCarrito = () => {
         setCarrito([]);
     };
 
     return (
-        //exportamos las nuevas funciones en el value
         <CartContext.Provider value={{ carrito, agregarAlCarrito, actualizarCantidad, eliminarProducto, vaciarCarrito }}>
             {props.children}
         </CartContext.Provider>
     );
-
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Container from 'react-bootstrap/Container';
 import Table from 'react-bootstrap/Table';
 import Modal from 'react-bootstrap/Modal';
@@ -165,6 +166,9 @@ function Pedidos() {
                             <Modal.Title>Pedido N° {detalle.id}</Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
+                            <Link to={`/comprobante/${detalle.id}`} className="btn btn-sm btn-outline-dark mb-3">
+                                Ver comprobante
+                            </Link>
                             <p><strong>Cliente:</strong> {detalle.usuarioNombre}</p>
                             <p><strong>Fecha:</strong> {formatearFecha(detalle.fecha)}</p>
                             <p>

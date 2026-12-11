@@ -577,3 +577,64 @@ h1{
     border-color: #edb040;
     color: #000000;
 }
+
+
+/* ===== Pie de página con datos del negocio ===== */
+.footer-completo {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem 3rem;
+    padding: 1.5rem 2rem;
+}
+
+.footer-completo strong {
+    display: block;
+    color: #edb040;
+    margin-bottom: 0.25rem;
+}
+
+.footer-completo .footer-link {
+    margin: 0 0 0.25rem 0;
+}
+
+.footer-completo .footer-copy {
+    width: 100%;
+    text-align: center;
+    border-top: 0.0625rem solid #5a4636;
+    padding-top: 0.75rem;
+}
+
+/* ===== Comprobante ===== */
+@media print {
+    .navbar-fondo,
+    .footer,
+    .no-imprimir {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .comprobante {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 0.0625rem solid #000000 !important;
+    }
+
+    .comprobante h1,
+    .comprobante .text-muted {
+        color: #000000 !important;
+    }
+
+    .comprobante .table {
+        --bs-table-color: #000000;
+        --bs-table-border-color: #000000;
+    }
+
+    .comprobante thead th {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}

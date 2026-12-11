@@ -44,6 +44,8 @@ function NavBar() {
                     <Nav className="ms-auto d-flex align-items-center">
                         <Nav.Link as={Link} to="/">Inicio</Nav.Link>
                         <Nav.Link as={Link} to="/catalogo">Catálogo</Nav.Link>
+                        <Nav.Link as={Link} to="/nosotros">Nosotros</Nav.Link>
+                        <Nav.Link as={Link} to="/blog">Blog</Nav.Link>
                         {usuario && (
                             <Nav.Link as={Link} to="/pedidos">
                                 {usuario.rol === "Cliente" ? "Mis pedidos" : "Pedidos"}
