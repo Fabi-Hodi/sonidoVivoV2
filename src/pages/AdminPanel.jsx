@@ -36,7 +36,6 @@ function formatearPesos(valor) {
     return `$${Number(valor).toLocaleString('es-CL')}`;
 }
 
-
 function ReporteVentas() {
     const ahora = new Date();
     const [desde, setDesde] = useState(fechaLocal(new Date(ahora.getFullYear(), ahora.getMonth(), 1)));
@@ -50,6 +49,7 @@ function ReporteVentas() {
             .then((datos) => setReporte(datos))
             .catch((error) => setMensaje({ texto: textoError(error), tipo: 'error' }))
             .finally(() => setCargando(false));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const consultar = (e) => {
@@ -67,7 +67,7 @@ function ReporteVentas() {
     };
 
     return (
-        <div className="bg-white rounded p-3">
+        <div className="panel-oscuro rounded p-3">
             <Form onSubmit={consultar} className="d-flex flex-wrap gap-3 align-items-end mb-3">
                 <Form.Group controlId="ventas-desde">
                     <Form.Label>Desde</Form.Label>
@@ -87,11 +87,11 @@ function ReporteVentas() {
             {reporte && (
                 <>
                     <div className="d-flex flex-wrap gap-3 mb-4">
-                        <div className="border rounded p-3 flex-fill text-center">
+                        <div className="panel-dato rounded p-3 flex-fill text-center">
                             <div className="text-muted">Pedidos del período</div>
                             <div className="fs-3 fw-bold">{reporte.totalPedidos}</div>
                         </div>
-                        <div className="border rounded p-3 flex-fill text-center">
+                        <div className="panel-dato rounded p-3 flex-fill text-center">
                             <div className="text-muted">Monto vendido (sin cancelados)</div>
                             <div className="fs-3 fw-bold">{formatearPesos(reporte.montoVendido)}</div>
                         </div>
@@ -144,7 +144,6 @@ function ReporteVentas() {
     );
 }
 
-
 function StockCritico() {
     const [umbral, setUmbral] = useState(5);
     const [productos, setProductos] = useState([]);
@@ -194,7 +193,7 @@ function StockCritico() {
     };
 
     return (
-        <div className="bg-white rounded p-3">
+        <div className="panel-oscuro rounded p-3">
             <Form onSubmit={buscar} className="d-flex flex-wrap gap-3 align-items-end mb-3">
                 <Form.Group controlId="umbral-stock">
                     <Form.Label>Mostrar productos con stock menor o igual a</Form.Label>
@@ -263,7 +262,6 @@ function StockCritico() {
     );
 }
 
-
 function Categorias() {
     const [categorias, setCategorias] = useState([]);
     const [nombre, setNombre] = useState('');
@@ -327,7 +325,7 @@ function Categorias() {
     };
 
     return (
-        <div className="bg-white rounded p-3">
+        <div className="panel-oscuro rounded p-3">
             <Form onSubmit={crear} className="d-flex flex-wrap gap-3 align-items-end mb-3">
                 <Form.Group controlId="categoria-nueva">
                     <Form.Label>Nueva categoría</Form.Label>
@@ -396,8 +394,6 @@ function Categorias() {
     );
 }
 
-// ---------- pagina ----------
-
 function AdminPanel() {
     const yo = obtenerUsuario();
     const esAdmin = yo?.rol === 'Administrador';
@@ -405,11 +401,11 @@ function AdminPanel() {
     return (
         <PlantillaPublica>
             <Container className="my-5">
-                <h1 className="titulo-seccion mb-4">
+                <h1 className="titulo-seccion fs-2 mb-4">
                     {esAdmin ? 'Panel de administración' : 'Panel de inventario'}
                 </h1>
 
-                <Tabs defaultActiveKey={esAdmin ? 'ventas' : 'stock'} className="mb-3" mountOnEnter unmountOnExit>
+                <Tabs defaultActiveKey={esAdmin ? 'ventas' : 'stock'} className="panel-tabs mb-3" mountOnEnter unmountOnExit>
                     {esAdmin && (
                         <Tab eventKey="ventas" title="Resumen y ventas">
                             <ReporteVentas />

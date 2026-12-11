@@ -492,6 +492,8 @@ h1{
 
 
 
+/* ===== Mi perfil y Panel de administración: colores del tema ===== */
+
 .panel-oscuro {
     background-color: #212529;
     border: 0.0625rem solid #6c757d;
@@ -506,14 +508,37 @@ h1{
     color: #F5EDE0;
 }
 
-.panel-oscuro .text-muted {
+.panel-oscuro .text-muted,
+.panel-oscuro .form-text {
     color: #c9b8a6 !important;
+}
+
+.panel-oscuro .invalid-feedback {
+    color: #ff9a9a;
 }
 
 .panel-oscuro .btn-primary {
     background-color: #edb040;
     border-color: #edb040;
     color: #000000;
+}
+
+.panel-oscuro .btn-primary:hover,
+.panel-oscuro .btn-primary:focus {
+    background-color: #f5c261;
+    border-color: #f5c261;
+    color: #000000;
+}
+
+/* tablas: texto claro sobre fondo oscuro (si no, quedan letras oscuras ilegibles) */
+.panel-oscuro .table {
+    --bs-table-color: #F5EDE0;
+    --bs-table-bg: transparent;
+    --bs-table-striped-color: #F5EDE0;
+    --bs-table-striped-bg: rgba(237, 176, 64, 0.08);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-hover-bg: rgba(237, 176, 64, 0.15);
+    --bs-table-border-color: #6c757d;
 }
 
 .panel-oscuro thead th {
@@ -528,6 +553,15 @@ h1{
 
 .panel-dato .fs-3 {
     color: #edb040;
+}
+
+/* pestañas */
+.panel-tabs {
+    --bs-nav-tabs-border-color: #6c757d;
+    --bs-nav-tabs-link-hover-border-color: #6c757d #6c757d transparent;
+    --bs-nav-tabs-link-active-bg: #edb040;
+    --bs-nav-tabs-link-active-color: #000000;
+    --bs-nav-tabs-link-active-border-color: #edb040;
 }
 
 .panel-tabs .nav-link {

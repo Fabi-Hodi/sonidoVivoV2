@@ -88,7 +88,7 @@ function Perfil() {
                 datos.password = formulario.password;
             }
             const actualizado = await actualizarUsuario(perfil.id, datos);
-            guardarUsuario(actualizado); 
+            guardarUsuario(actualizado); // actualiza el nombre que se ve en la barra superior
             setPerfil(actualizado);
             setFormulario({ ...formulario, password: '' });
             setMensaje({ texto: 'Tus datos se actualizaron correctamente.', tipo: 'exito' });
@@ -109,7 +109,7 @@ function Perfil() {
                 {cargando && <p className="text-white">Cargando tu perfil...</p>}
 
                 {perfil && (
-                    <Form onSubmit={guardar} noValidate className="bg-white rounded p-4">
+                    <Form onSubmit={guardar} noValidate className="panel-oscuro rounded p-4">
                         <Form.Group className="mb-3" controlId="perfil-rol">
                             <Form.Label>Rol</Form.Label>
                             <Form.Control type="text" value={perfil.rol} readOnly disabled />
