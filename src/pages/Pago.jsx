@@ -12,6 +12,8 @@ function Pago(){
     const [entrega, setEntrega] = useState("RETIRO");
     const [direccion, setDireccion] = useState("");
     const [tarjeta, setTarjeta] = useState("");
+    const [vencimiento, setVencimiento] = useState("");
+    const [cvv, setCvv] = useState("");
     const [error, setError] = useState("");
     const [enviando, setEnviando] = useState(false);
 
@@ -25,6 +27,31 @@ function Pago(){
         const digitos = tarjeta.replace(/\D/g, "");
         if (digitos.length < 12) {
             setError("El número de tarjeta no es válido");
+            return;
+        }
+
+        const coincide = vencimiento.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+        if (!coincide) {
+            setError("El vencimiento debe tener el formato MM/AA, por ejemplo 08/28");
+            return;
+        }
+
+        const hoy = new Date();
+        const anio = 2000 + Number(coincide[2]);
+        const mes = Number(coincide[1]);
+
+        if (anio < hoy.getFullYear() || (anio === hoy.getFullYear() && mes < hoy.getMonth() + 1)) {
+            setError("La tarjeta está vencida");
+            return;
+        }
+
+        if (!/^\d{3,4}$/.test(cvv.trim())) {
+            setError("El CVV debe tener 3 o 4 dígitos");
+            return;
+        }
+
+        if (entrega === "DOMICILIO" && direccion.trim().length < 5) {
+            setError("Escribe una dirección de despacho válida");
             return;
         }
 
@@ -85,55 +112,40 @@ function Pago(){
                     <form onSubmit={confirmarCompra}>
 
                     <h3>Entrega</h3>
-                <div>
-                    <input
-                        type="radio"
-                        value="RETIRO"
-                        checked={entrega === "RETIRO"}
-                        onChange={(e)=>setEntrega(e.target.value)}
+                    <div>
+                        <label>
+                            <input type="radio" name="entrega" value="RETIRO"
+                                checked={entrega === "RETIRO"} onChange={(e) => setEntrega(e.target.value)} />
+                            {" "}Retiro en tienda
+                        </label>
+                    </div>
+                    <div>
+                        <label>
+                            <input type="radio" name="entrega" value="DOMICILIO"
+                                checked={entrega === "DOMICILIO"} onChange={(e) => setEntrega(e.target.value)} />
+                            {" "}Despacho a domicilio
+                        </label>
+                    </div>
 
-                    />
-                    Retiro en tienda
-                </div>
-                <div>
-                    <input
-                        type="radio"
-                        value="DOMICILIO"
-                        checked={entrega === "DOMICILIO"}
-                        onChange={(e)=>setEntrega(e.target.value)}
-                    />
-                    Despacho a domicilio
-                </div>
-                {entrega === "DOMICILIO" && (
-                    <input
-                        className="form-control mt-3"
-                        placeholder="Dirección"
-                        value={direccion}
-                        onChange={(e)=>setDireccion(e.target.value)}
-                        required
-                    />
-                )}
-                <h3 className="mt-4">
-                    Pago
-                </h3>
-                <input
-                    className="form-control mb-2"
-                    placeholder="Número de tarjeta"
-                    inputMode="numeric"
-                    value={tarjeta}
-                    onChange={(e)=>setTarjeta(e.target.value)}
-                    required
-                />
-                <input
-                    className="form-control mb-2"
-                    placeholder="MM/AA"
-                    required
-                />
-                <input
-                    className="form-control"
-                    placeholder="CVV"
-                    required
-                />
+                    {entrega === "DOMICILIO" && (
+                        <input className="form-control mt-3" aria-label="Dirección de despacho" placeholder="Dirección"
+                            value={direccion} onChange={(e) => setDireccion(e.target.value)} required />
+                    )}
+
+                    <h3 className="mt-4">Pago</h3>
+
+                    <input className="form-control mb-2" aria-label="Número de tarjeta" placeholder="Número de tarjeta"
+                        inputMode="numeric" autoComplete="cc-number" value={tarjeta}
+                        onChange={(e) => setTarjeta(e.target.value)} required />
+
+                    <input className="form-control mb-2" aria-label="Vencimiento MM/AA" placeholder="MM/AA"
+                        autoComplete="cc-exp" maxLength={5} value={vencimiento}
+                        onChange={(e) => setVencimiento(e.target.value)} required />
+
+                    <input className="form-control" aria-label="CVV" placeholder="CVV" type="password"
+                        inputMode="numeric" autoComplete="cc-csc" maxLength={4}
+                        value={cvv} onChange={(e) => setCvv(e.target.value)} required />
+            
                 <button
                     type="submit"
                     className="btn btn-warning mt-4"

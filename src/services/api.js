@@ -160,4 +160,8 @@ export function obtenerReporteVentas(desde, hasta) {
     return api.get('/reportes/ventas', { params: { desde, hasta } });
 }
 
+export function renovarToken() {
+    return api.post('/auth/refresh');
+}
+
 export default api;

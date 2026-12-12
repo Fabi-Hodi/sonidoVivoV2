@@ -1,6 +1,7 @@
 import { PlantillaPublica } from "../components/templates/PlantillaPublica";
 import Separador from "../components/atoms/Separador";
 import SeccionCategoria from "../components/organisms/SeccionCategoria";
+import ProductosDestacados from "../components/organisms/ProductosDestacados";
 
 function Inicio(){
     return(
@@ -16,6 +17,7 @@ function Inicio(){
             <Separador/>
 
             <SeccionCategoria/>
+            <ProductosDestacados/>
         </PlantillaPublica>
     );
 }

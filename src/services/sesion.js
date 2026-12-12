@@ -36,4 +36,5 @@ export function estaAutenticado() {
 export function cerrarSesionLocal() {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
+    localStorage.removeItem('pedido');
 }

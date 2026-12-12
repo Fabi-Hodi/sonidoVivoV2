@@ -17,7 +17,7 @@ function MapaTienda() {
         <div id="mapa">
             <MapContainer
                 center={NEGOCIO.centro}
-                zoom={12}
+                zoom={14}
                 scrollWheelZoom={false}
                 style={{ height: '22rem', width: '100%', borderRadius: '0.5rem' }}
             >

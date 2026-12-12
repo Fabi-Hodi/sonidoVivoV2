@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -7,6 +6,8 @@ import FormularioContacto from '../components/organisms/FormularioContacto';
 import MapaTienda from '../components/organisms/MapaTienda';
 import Mensaje from '../components/atoms/Mensaje';
 import { NEGOCIO } from '../data/negocio';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 function Contactanos() {
     const [enviado, setEnviado] = useState(false);
@@ -15,6 +16,13 @@ function Contactanos() {
         setEnviado(true);
         setTimeout(() => setEnviado(false), 4000);
     };
+
+    const { hash } = useLocation();
+    useEffect(() => {
+        if (hash) {
+            document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+        }
+    }, [hash]);
 
     return (
         <PlantillaPublica>

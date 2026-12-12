@@ -14,7 +14,7 @@ function Nosotros() {
                 <div className="panel-oscuro rounded p-4 mb-4">
                     <h2 className="fs-4">Quiénes somos</h2>
                     <p className="mb-0">
-                        Sonido Vivo es una tienda de instrumentos musicales y equipos de sonido de Santiago.
+                        Sonido Vivo es una tienda de instrumentos musicales y equipos de sonido de Viña del Mar.
                         Acompañamos a músicos principiantes y profesionales con productos de calidad, asesoría
                         honesta y un servicio cercano, tanto en la tienda como en línea.
                     </p>

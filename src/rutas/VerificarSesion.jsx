@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { obtenerMiPerfil } from '../services/api';
-import { estaAutenticado, guardarUsuario } from '../services/sesion';
+import { obtenerMiPerfil, renovarToken } from '../services/api';
+import { estaAutenticado, guardarUsuario, guardarSesion } from '../services/sesion';
 
-// al cargar o recargar la pagina, si hay un token guardado se valida con el backend (GET /auth/me)
-// si sigue válido, se actualizan los datos del usuario (por ejemplo, si un administrador le cambió el rol)
-// si vencio o la cuenta fue desactivada, api.js cierra la sesión y envía al login
+const CADA_30_MINUTOS = 30 * 60 * 1000;
+
+// al cargar valida la sesion con /auth/me y, mientras la pestaña este abierta,
+// renueva el token cada 30 min (antes de que venza a los 60)
 function VerificarSesion() {
     useEffect(() => {
         if (estaAutenticado()) {
@@ -12,6 +13,15 @@ function VerificarSesion() {
                 .then((usuario) => guardarUsuario(usuario))
                 .catch(() => {});
         }
+
+        const intervalo = setInterval(() => {
+            if (!estaAutenticado()) return;
+            renovarToken()
+                .then((r) => guardarSesion(r.accessToken, r.usuario))
+                .catch(() => {});
+        }, CADA_30_MINUTOS);
+
+        return () => clearInterval(intervalo);
     }, []);
 
     return null;
