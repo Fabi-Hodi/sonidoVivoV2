@@ -7,9 +7,10 @@ Aplicación web del sistema **Sonido Vivo**, tienda en línea de instrumentos mu
 - **Jonathan Pozo** (`jon.pozo@duocuc.cl`)
 
 ## Material Complementario y Enlaces del Proyecto
-- **Carpeta de documentación y video (Google Drive):** https://drive.google.com/drive/folders/1vgA0f8f0bYEU_cqbdvunBZYgfk0wdNyZ?usp=drive_link
-- **Repositorio Backend:** https://github.com/Fabi-Hodi/sonidovivo-backend
+- **Repositorio Backend:** https://github.com/Fabi-Hodi/sonidovivo-backend.git
 - **Documentación viva de la API (Swagger UI):** http://54.221.79.211:8080/swagger-ui.html
+- **Carpeta de documentación y video (Google Drive):** https://drive.google.com/drive/folders/1gL8JkDSC4nntez4499rk_rxLSkQ68Z7X?usp=sharing
+- **Video de presentación EFT (Google Drive):** https://drive.google.com/file/d/16KdaMg7CJqt8a7Zdzu4_QLgjCknlyRzg/view?usp=sharing
 
 ## Descripción del Caso
 Plataforma de comercio electrónico construida con **React + Vite + Bootstrap 5** bajo metodología **Atomic Design**, conectada a una API REST en **Spring Boot** y base de datos **PostgreSQL** en Amazon RDS. Permite navegación pública (portada con destacados, catálogo filtrable, detalle técnico, Nosotros, Blog y mapa interactivo de tienda en Viña del Mar), compras con control transaccional de stock, comprobantes recuperables, historial y seguimiento de pedidos, gestión de perfil personal y paneles operativos por rol (`CLIENTE`, `VENDEDOR` y `ADMINISTRADOR`).
