@@ -1,24 +1,35 @@
+# Sonido Vivo - Frontend
+
+Aplicación web del sistema **Sonido Vivo**, tienda en línea de instrumentos musicales, equipos de sonido y accesorios. Proyecto desarrollado para el Examen Final Transversal (EFT) de la asignatura **DSY1104 Desarrollo Fullstack II** (Caso asignado: *Forma B – Tienda Sonido Vivo*, sección **DSY1104-005D**).
 
 ## Integrantes
-- Fabian Muñoz (fa.munoz2@duocuc.cl)
-- Jonathan Pozo (jon.pozo@duocuc.cl)
+- **Fabián Muñoz** (`fa.munoz2@duocuc.cl`)
+- **Jonathan Pozo** (`jon.pozo@duocuc.cl`)
 
+## Material Complementario y Enlaces del Proyecto
+- **Carpeta de documentación y video (Google Drive):** https://drive.google.com/drive/folders/1vgA0f8f0bYEU_cqbdvunBZYgfk0wdNyZ?usp=drive_link
+- **Repositorio Backend:** https://github.com/Fabi-Hodi/sonidovivo-backend
+- **Documentación viva de la API (Swagger UI):** http://54.221.79.211:8080/swagger-ui.html
 
-## Caso
-Sonido Vivo
+## Descripción del Caso
+Plataforma de comercio electrónico construida con **React + Vite + Bootstrap 5** bajo metodología **Atomic Design**, conectada a una API REST en **Spring Boot** y base de datos **PostgreSQL** en Amazon RDS. Permite navegación pública (portada con destacados, catálogo filtrable, detalle técnico, Nosotros, Blog y mapa interactivo de tienda en Viña del Mar), compras con control transaccional de stock, comprobantes recuperables, historial y seguimiento de pedidos, gestión de perfil personal y paneles operativos por rol (`CLIENTE`, `VENDEDOR` y `ADMINISTRADOR`).
 
-## Descripción del caso
-Tienda en línea de instrumentos musicales.
-La aplicación permite iniciar sesión, explorar el catálogo, agregar productos
-al carrito y, para el rol administrador, gestionar el catálogo.
+## Tecnologías
+- **React 19** y **Vite**
+- **React Router DOM** (rutas públicas y protegidas por sesión y rol)
+- **Bootstrap 5** y **React Bootstrap**
+- **Leaflet / React Leaflet** (mapa interactivo con OpenStreetMap)
+- **Axios** (cliente HTTP con interceptores JWT y renovación automática)
+- **Vitest** y **React Testing Library** (15 suites / 29 pruebas unitarias)
+- **JavaScript (ES6+), HTML5, CSS3, Git y GitHub**
 
-## Estructura del proyecto
-```txt
-src
-│
-├── components
-│   │
-│   ├── atoms
+## Estructura del Proyecto (Atomic Design)
+
+```text
+src/
+├── assets/                   Imágenes de categorías, logo y recursos visuales
+├── components/
+│   ├── atoms/                Componentes base reutilizables
 │   │   ├── Boton.jsx
 │   │   ├── CampoTexto.jsx
 │   │   ├── ContadorCantidad.jsx
@@ -28,183 +39,156 @@ src
 │   │   ├── Precio.jsx
 │   │   ├── Selector.jsx
 │   │   └── Separador.jsx
-│   │
-│   ├── molecules
+│   ├── molecules/            Combinación de átomos con lógica visual
 │   │   ├── CampoFormulario.jsx
 │   │   ├── Categoria.jsx
 │   │   ├── EstadoPedido.jsx
 │   │   ├── FiltroCategoria.jsx
 │   │   ├── ItemCarrito.jsx
 │   │   └── TarjetaProducto.jsx
-│   │
-│   ├── organisms
+│   ├── organisms/            Secciones funcionales completas
 │   │   ├── CatalogoProductos.jsx
 │   │   ├── Footer.jsx
 │   │   ├── FormularioContacto.jsx
 │   │   ├── FormularioLogin.jsx
 │   │   ├── FormularioRegistro.jsx
+│   │   ├── MapaTienda.jsx
 │   │   ├── Navbar.jsx
+│   │   ├── ProductosDestacados.jsx
 │   │   ├── ResumenCarrito.jsx
 │   │   └── SeccionCategoria.jsx
-│   │
-│   └── templates
+│   └── templates/            Plantillas de layout
 │       └── PlantillaPublica.jsx
-│       
-│
-├── pages
+├── context/
+│   └── CartContext.jsx       Estado global del carrito de compras
+├── data/
+│   ├── blog.js               Artículos musicales para el Blog
+│   └── negocio.js            Información institucional, horarios y coordenadas de tienda
+├── pages/                    Vistas de la aplicación
 │   ├── AccesoDenegado.jsx
+│   ├── AdminPanel.jsx
 │   ├── AdminUsuarios.jsx
 │   ├── AgregarProducto.jsx
+│   ├── Blog.jsx
+│   ├── BlogDetalle.jsx
 │   ├── Carrito.jsx
 │   ├── Catalogo.jsx
+│   ├── Comprobante.jsx
 │   ├── Contactanos.jsx
 │   ├── CrearCuenta.jsx
 │   ├── Detalles.jsx
 │   ├── EditarProducto.jsx
 │   ├── Inicio.jsx
 │   ├── Login.jsx
-│   ├── noEncontrado.jsx
+│   ├── Nosotros.jsx
 │   ├── Pago.jsx
 │   ├── Pedidos.jsx
-│   └── Resultado.jsx
-│
-├── rutas
-│   ├── RutaProtegida.jsx
-│   └── VerificarSesion.jsx
-│
-├── services
-│   ├── api.js
-│   └── sesion.js
-│
-├── data
-│   ├── productos.json
-│   └── usuarios.json
-│
-├── tests
+│   ├── Perfil.jsx
+│   ├── Resultado.jsx
+│   └── noEncontrado.jsx
+├── rutas/
+│   ├── RutaProtegida.jsx     Control de acceso por rol
+│   └── VerificarSesion.jsx   Validación y renovación periódica de sesión JWT
+├── services/
+│   ├── api.js                Instancia Axios, endpoints e interceptores 401
+│   ├── sesion.js             Manejo de token y datos de usuario en almacenamiento local
+│   └── validaciones.js       Validaciones de formularios en cliente
+├── tests/                    Suites de pruebas unitarias con Vitest
+│   ├── Blog.test.jsx
 │   ├── Boton.test.jsx
 │   ├── BotonClick.test.jsx
+│   ├── Comprobante.test.jsx
 │   ├── Input.test.jsx
+│   ├── MapaYFooter.test.jsx
 │   ├── NavbarConUsuario.test.jsx
 │   ├── NavbarSinUsuario.test.jsx
-│   ├── PruebaMala.test.jsx
 │   ├── Resultado.test.jsx
 │   ├── ResumenCarrito.test.jsx
 │   ├── TarjetaProductoAgotado.test.jsx
 │   ├── TarjetaProductoNombre.test.jsx
-│   └── TarjetaProductoPrecio.test.jsx
-│
+│   ├── TarjetaProductoPrecio.test.jsx
+│   ├── sesion.test.js
+│   └── validaciones.test.js
 ├── App.jsx
 ├── App.css
 ├── main.jsx
 └── setupTests.js
 ```
 
-## Tecnologías
-- React
-- Vite
-- React Router DOM
-- React Bootstrap
-- Bootstrap
-- Vitest
-- Testing Library
-- JavaScript
-- HTML5
-- CSS3
-- Git y GitHub
+## Funcionalidades Implementadas por Perfil
 
-## Funcionalidades Implementadas
+### Visitante
+- Explorar portada con banner, categorías y 4 **Productos Destacados** dinámicos desde la API.
+- Navegar el **Catálogo** filtrable por nombre y categoría, y consultar el **Detalle** técnico de cada instrumento.
+- Leer las secciones institucionales **Nosotros**, **Blog** (listado y detalle de artículos) y **Contáctanos** (formulario validado + mapa interactivo de Viña del Mar en Leaflet).
+- Agregar productos al **Carrito** (respetando el stock máximo disponible) y registrar una cuenta nueva.
+
 ### Cliente
-- Registrarse
-- Iniciar sesión
-- ver el catálogo de productos
-- ver las Categorías
-- ver Detalle del producto
-- ver Carrito de sus compras
-- Confirmar su compra (se crea el pedido en la API y se descuenta el stock)
-- ver resultado de su compra
-- ver sus pedidos, su detalle y cancelarlos mientras estén pendientes
-  
-### Administrador
-- Crear productos
-- Leer productos
-- Actualizar productos
-- Eliminar productos
-- Gestionar usuarios: listar, crear, editar, cambiar rol, desactivar y reactivar
-- Ver todos los pedidos y cambiar su estado
+- Iniciar sesión con JWT, mantener sesión activa al recargar (`/auth/me`) y renovación automática cada 30 minutos (`/auth/refresh`).
+- Consultar y editar datos personales y contraseña en **Mi Perfil** (`/perfil`).
+- Confirmar compras en **Pago** (`/pago`) eligiendo retiro en tienda o despacho a domicilio, visualizando **Compra Exitosa** y accediendo al **Comprobante** recuperable (`/comprobante/:id`).
+- Revisar **Mis pedidos** (`/pedidos`), consultar el historial de cambios de estado, visualizar el código de seguimiento (`SV-AAAA-NNNNNN`) en despachos enviados y cancelar órdenes en estado `PENDIENTE`.
 
 ### Vendedor
-- Ver todos los pedidos y cambiar su estado (pendiente, pagado, enviado, entregado o cancelado)
+- Visualizar todos los pedidos en **Gestión de pedidos** (`/pedidos`), filtrar por nombre de cliente y avanzar estados (`PENDIENTE` → `PAGADO` → `ENVIADO` → `ENTREGADO` o `CANCELADO`).
+- Acceder en **Panel** (`/panel`) a la gestión de **Stock crítico** para detectar inventario bajo y reponer unidades en vivo.
 
+### Administrador
+- Acceso completo: CRUD de productos (`/agregar-producto`, `/editar-producto/:codigo`), CRUD de categorías y reposición de stock crítico en **Panel** (`/panel`), consulta de **Reportes de ventas por período** con datos reales y administración total de usuarios y roles (`/admin/usuarios`).
 
-## Instalación
-Clonar el repositorio:
-git clone https://github.com/Fabi-Hodi/sonidoVivoV2.git
-Entrar al proyecto:
-cd sonidoVivoV2
-Instalar dependencias:
-npm install
+## Instalación y Ejecución
 
+1. **Clonar el repositorio e instalar dependencias:**
+   ```bash
+   git clone [https://github.com/Fabi-Hodi/sonidoVivoV2.git](https://github.com/Fabi-Hodi/sonidoVivoV2.git)
+   cd sonidoVivoV2
+   npm install
+   ```
 
-## Pruebas Unitarias
+2. **Configurar variable de entorno:**
+   Copiar el archivo de ejemplo y definir la URL de la API backend:
+   ```bash
+   cp .env.example .env
+   ```
+   Contenido de `.env`:
+   ```env
+   VITE_API_URL=[http://54.221.79.211:8080/api/v1](http://54.221.79.211:8080/api/v1)
+   ```
 
-Ejecutar Vitest:
-npm run test
+3. **Ejecutar en modo desarrollo:**
+   ```bash
+   npm run dev
+   ```
 
-Ejecutar pruebas una sola vez:
-npm run test:run
-Las pruebas verifican:
-Botón
-Input
-Navbar
-TarjetaProducto
-ResumenCarrito
-Resultado
+## Pruebas Unitarias y Cobertura (Vitest)
 
-
-## Cómo ejecutar el proyecto
-npm install
-npm run dev
-
-## Material complementario
-https://drive.google.com/drive/folders/1vgA0f8f0bYEU_cqbdvunBZYgfk0wdNyZ?usp=drive_link
-
-
-## Backend
-- Repositorio: https://github.com/Fabi-Hodi/sonidovivo-backend
-- API REST en Spring Boot, desplegada en EC2, con PostgreSQL en Amazon RDS.
-- Swagger: http://52.73.234.170:8080/swagger-ui.html
-- Swagger: http://54.221.79.211:8080/swagger-ui.html --Nueva
-
-## Conexión con la API
-Crear un archivo `.env.local` en la raíz del proyecto (no se sube a GitHub), con la IP del backend:
-
-```
-VITE_API_URL=http://IP_DEL_BACKEND:8080/api/v1
+```bash
+npm run test            # Ejecuta Vitest en modo interactivo (watch)
+npm run test:run        # Ejecuta las 15 suites (29 pruebas) una sola vez
+npm run test:coverage   # Genera el reporte de cobertura de código con V8
 ```
 
-Las llamadas a la API están en `src/services/api.js` y usan axios. El token se agrega a cada petición con un interceptor, y si la API responde 401 se cierra la sesión.
-La sesión (token y usuario) se guarda en `localStorage` mediante `src/services/sesion.js`.
+Las pruebas unitarias verifican componentes atómicos (`Boton`, `Input`), tarjetas de producto y stock (`TarjetaProducto`), navegación por rol (`Navbar`), carrito y resultados (`ResumenCarrito`, `Resultado`, `Comprobante`), vistas informativas y mapa (`Blog`, `MapaYFooter`), gestión de sesión (`sesion.js`) y reglas de validación (`validaciones.js`).
 
-- **Crear cuenta** (`POST /auth/register`): muestra "Creando cuenta..." mientras espera, un mensaje de exito y los errores que devuelve el servidor (datos invalidos o correo repetido).
-- **Iniciar sesion** (`POST /auth/login`): muestra "Ingresando...", guarda el token y los datos del usuario y muestra un error si el correo o la contraseña son incorrectos.
-- **Cerrar sesion**: borra el token y los datos del usuario del navegador.
-- **Catálogo** (`GET /productos`, `GET /productos/codigo/{codigo}`): los productos, su precio y su stock vienen de la base de datos.
-- **Agregar, editar y eliminar productos** (`POST`, `PUT` y `DELETE /productos`): solo Administrador.
-- **Pago** (`POST /pedidos`): envía los productos del carrito, el tipo de entrega y solo los 4 últimos dígitos de la tarjeta. Si un producto no tiene stock suficiente, el backend responde 409 y se muestra el mensaje.
-- **Pedidos** (`GET /pedidos`, `GET /pedidos/{id}`, `PATCH /pedidos/{id}/estado`, `PATCH /pedidos/{id}/cancelar`): el cliente ve y cancela sus pedidos; Administrador y Vendedor ven todos y cambian el estado.
+## Conexión con la API REST
 
-## Estado de la integración
+Las peticiones HTTP se centralizan en `src/services/api.js` mediante Axios:
+- **Interceptor de solicitud:** Adjunta automáticamente `Authorization: Bearer <token>` a cada llamada protegida.
+- **Interceptor de respuesta:** Ante un código `401 Unauthorized`, limpia las credenciales locales y redirige al inicio de sesión.
+- **Endpoints principales consumidos:** `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/me`, `/usuarios`, `/productos`, `/categorias`, `/marcas`, `/pedidos`, `/pedidos/{id}/historial`, `/reportes/stock-critico` y `/reportes/ventas`.
+
+## Estado de la Integración (Cierre EFT)
 
 | Funcionalidad | Diseñado | Implementado | Probado |
-|---|---|---|---|
-| Crear cuenta con la API | Sí | Sí | Sí (21-11-2026) |
-| Iniciar sesión con la API | Sí | Sí | Sí (21-11-2026) |
-| Cerrar sesión (borra el token) | Sí | Sí | Sí (21-11-2026) |
-| Sesión que se mantiene al recargar (`/auth/me`) | Sí | Sí | Sí (25-11-2026) |
-| Rutas protegidas por sesión y por rol | Sí | Sí | Sí (25-11-2026) |
-| Conexión con la API usando axios | Sí | Sí | Sí (27-11-2026) |
-| Gestión de usuarios (administrador) | Sí | Sí | Sí (28-11-2026) |
-| Catálogo desde la API | Sí | Sí | No |
-| Agregar, editar y eliminar productos con la API | Sí | Sí | No |
-| Compra que crea el pedido en la API (regla de stock) | Sí | Sí | No |
-| Mis pedidos y gestión de pedidos (Administrador y Vendedor) | Sí | Sí | No |
+| :--- | :---: | :---: | :---: |
+| Registro, login JWT, `/auth/me` y renovación automática `/auth/refresh` | Sí | Sí | Sí |
+| Rutas protegidas por sesión y rol (`RutaProtegida` / `AccesoDenegado`) | Sí | Sí | Sí |
+| Portada con destacados dinámicos, catálogo filtrable y detalle de producto | Sí | Sí | Sí |
+| Páginas Nosotros, Blog con detalle y Contáctanos con mapa Leaflet | Sí | Sí | Sí |
+| Edición de datos personales en Mi Perfil (`/perfil`) | Sí | Sí | Sí |
+| Carrito, pago simulado con bloqueo de stock (`409`) y comprobante (`/comprobante/:id`) | Sí | Sí | Sí |
+| Mis pedidos, historial de estados, seguimiento (`SV-AAAA-NNNNNN`) y cancelación | Sí | Sí | Sí |
+| Gestión de pedidos con filtro por cliente (Vendedor y Administrador) | Sí | Sí | Sí |
+| Panel operativo: stock crítico, CRUD de categorías y reporte de ventas | Sí | Sí | Sí |
+| CRUD de productos y administración de usuarios/roles | Sí | Sí | Sí |
+| Suite de 15 archivos / 29 pruebas unitarias en Vitest | Sí | Sí | Sí |
