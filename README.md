@@ -19,7 +19,7 @@ Plataforma de comercio electrónico construida con **React + Vite + Bootstrap 5*
 - **React Router DOM** (rutas públicas y protegidas por sesión y rol)
 - **Bootstrap 5** y **React Bootstrap**
 - **Leaflet / React Leaflet** (mapa interactivo con OpenStreetMap)
-- **Axios** (cliente HTTP con interceptores JWT y renovación automática)
+- **Axios** (cliente HTTP con interceptores JWT y verificación de sesión activa)
 - **Vitest** y **React Testing Library** (15 suites / 29 pruebas unitarias)
 - **JavaScript (ES6+), HTML5, CSS3, Git y GitHub**
 
@@ -88,7 +88,7 @@ src/
 │   └── noEncontrado.jsx
 ├── rutas/
 │   ├── RutaProtegida.jsx     Control de acceso por rol
-│   └── VerificarSesion.jsx   Validación y renovación periódica de sesión JWT
+│   └── VerificarSesion.jsx   Validación periódica de sesión JWT con /auth/me
 ├── services/
 │   ├── api.js                Instancia Axios, endpoints e interceptores 401
 │   ├── sesion.js             Manejo de token y datos de usuario en almacenamiento local
@@ -124,7 +124,7 @@ src/
 - Agregar productos al **Carrito** (respetando el stock máximo disponible) y registrar una cuenta nueva.
 
 ### Cliente
-- Iniciar sesión con JWT, mantener sesión activa al recargar (`/auth/me`) y renovación automática cada 30 minutos (`/auth/refresh`).
+- Iniciar sesión con JWT y mantener sesión activa validada contra el servidor (`/auth/me`).
 - Consultar y editar datos personales y contraseña en **Mi Perfil** (`/perfil`).
 - Confirmar compras en **Pago** (`/pago`) eligiendo retiro en tienda o despacho a domicilio, visualizando **Compra Exitosa** y accediendo al **Comprobante** recuperable (`/comprobante/:id`).
 - Revisar **Mis pedidos** (`/pedidos`), consultar el historial de cambios de estado, visualizar el código de seguimiento (`SV-AAAA-NNNNNN`) en despachos enviados y cancelar órdenes en estado `PENDIENTE`.
@@ -140,7 +140,7 @@ src/
 
 1. **Clonar el repositorio e instalar dependencias:**
    ```bash
-   git clone [https://github.com/Fabi-Hodi/sonidoVivoV2.git](https://github.com/Fabi-Hodi/sonidoVivoV2.git)
+   git clone https://github.com/Fabi-Hodi/sonidoVivoV2.git
    cd sonidoVivoV2
    npm install
    ```
@@ -152,7 +152,7 @@ src/
    ```
    Contenido de `.env`:
    ```env
-   VITE_API_URL=[http://54.221.79.211:8080/api/v1](http://54.221.79.211:8080/api/v1)
+   VITE_API_URL=http://54.221.79.211:8080/api/v1
    ```
 
 3. **Ejecutar en modo desarrollo:**
@@ -175,13 +175,13 @@ Las pruebas unitarias verifican componentes atómicos (`Boton`, `Input`), tarjet
 Las peticiones HTTP se centralizan en `src/services/api.js` mediante Axios:
 - **Interceptor de solicitud:** Adjunta automáticamente `Authorization: Bearer <token>` a cada llamada protegida.
 - **Interceptor de respuesta:** Ante un código `401 Unauthorized`, limpia las credenciales locales y redirige al inicio de sesión.
-- **Endpoints principales consumidos:** `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/me`, `/usuarios`, `/productos`, `/categorias`, `/marcas`, `/pedidos`, `/pedidos/{id}/historial`, `/reportes/stock-critico` y `/reportes/ventas`.
+- **Endpoints principales consumidos:** `/auth/register`, `/auth/login`, `/auth/me`, `/usuarios`, `/productos`, `/categorias`, `/marcas`, `/pedidos`, `/pedidos/{id}/historial`, `/reportes/stock-critico` y `/reportes/ventas`.
 
 ## Estado de la Integración (Cierre EFT)
 
 | Funcionalidad | Diseñado | Implementado | Probado |
 | :--- | :---: | :---: | :---: |
-| Registro, login JWT, `/auth/me` y renovación automática `/auth/refresh` | Sí | Sí | Sí |
+| Registro, login JWT y validación de sesión activa (`/auth/me`) | Sí | Sí | Sí |
 | Rutas protegidas por sesión y rol (`RutaProtegida` / `AccesoDenegado`) | Sí | Sí | Sí |
 | Portada con destacados dinámicos, catálogo filtrable y detalle de producto | Sí | Sí | Sí |
 | Páginas Nosotros, Blog con detalle y Contáctanos con mapa Leaflet | Sí | Sí | Sí |
